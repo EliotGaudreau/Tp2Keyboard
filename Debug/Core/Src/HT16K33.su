@@ -1,0 +1,5 @@
+../Core/Src/HT16K33.c:85:9:initHT16k	32	static
+../Core/Src/HT16K33.c:152:9:setDisplay	16	static
+../Core/Src/HT16K33.c:175:9:sendLed	32	static
+../Core/Src/HT16K33.c:214:9:blink	24	static
+../Core/Src/HT16K33.c:237:9:dimming	24	static

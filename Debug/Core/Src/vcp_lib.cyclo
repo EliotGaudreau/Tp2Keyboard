@@ -1,0 +1,9 @@
+../Core/Src/vcp_lib.c:65:6:vcp_init	2
+../Core/Src/vcp_lib.c:85:10:vcp_putchar	2
+../Core/Src/vcp_lib.c:104:10:vcp_puts	2
+../Core/Src/vcp_lib.c:128:10:vcp_printf	2
+../Core/Src/vcp_lib.c:191:10:vcp_scanf	5
+../Core/Src/vcp_lib.c:235:6:vcp_test	2
+../Core/Src/vcp_lib.c:258:6:vcp_clrScr	1
+../Core/Src/vcp_lib.c:270:6:vcp_setCursor	1
+../Core/Src/vcp_lib.c:282:6:vcp_eraseLine	1

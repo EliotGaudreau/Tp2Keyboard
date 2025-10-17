@@ -1,0 +1,5 @@
+../Core/Src/Keyboard_Lib.c:106:9:decoderData	1
+../Core/Src/Keyboard_Lib.c:115:6:checkParity	4
+../Core/Src/Keyboard_Lib.c:141:6:isBreakCode	4
+../Core/Src/Keyboard_Lib.c:167:9:chercheTouche	3
+../Core/Src/Keyboard_Lib.c:182:6:toucheEffet	7

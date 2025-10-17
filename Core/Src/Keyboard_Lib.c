@@ -1,0 +1,203 @@
+// ------------------------------------------------------------------------------------------------
+/* TGE CEGEP ST-Jean-sur-Richelieu - www.cstjean.qc.ca
+   COPYRIGHT (c) 2017-2025 BY TGE CEGEP ST-Jean-sur-Richelieu. ALL RIGHTS RESERVED. NO PART OF
+   THIS PROGRAM OR PUBLICATION MAY BE REPRODUCED, TRANSMITTED, TRANSCRIBED, STORED IN A RETRIEVAL
+   SYSTEM, OR TRANSLATED INTO ANY LANGUAGE OR COMPUTER LANGUAGE IN ANY FORM OR BY ANY MEANS,
+   ELECTRONIC, MECHANICAL, MAGNETIC, OPTICAL, CHEMICAL, MANUAL, OR OTHERWISE, WITHOUT THE PRIOR
+   WRITTEN PERMISSION OF TGE DEPARTMENT.
+*/
+// ------------------------------------------------------------------------------------------------
+/*!@file
+   @brief
+
+   @author TODO
+   @version 1.0
+*/
+// ------------------------------------------------------------------------------------------------
+
+#include "Keyboard_lib.h"
+#include "display.h"
+
+// ================================================================================================
+// ================================================================================================
+//            PRIVATE DEFINE DECLARATION
+// ================================================================================================
+// ================================================================================================
+
+// ================================================================================================
+// ================================================================================================
+//            PRIVATE MACRO DEFINITION
+// ================================================================================================
+// ================================================================================================
+
+// ================================================================================================
+// ================================================================================================
+//            PRIVATE STRUCTURE DECLARATION
+// ================================================================================================
+// ================================================================================================
+
+// ================================================================================================
+// ================================================================================================
+//            PUBLIC VARIABLE DECLARATION
+// ================================================================================================
+// ================================================================================================
+  uint8_t parityCode;
+
+
+  touche_t toucheTab[] =
+  {
+	  {.makeCode = 0x1C, .asciiCode = 0x61, .asciiCodeShift = 0x41},		// A
+	  {.makeCode = 0x32, .asciiCode = 0x62, .asciiCodeShift = 0x42},	// B
+	  {.makeCode = 0x21, .asciiCode = 0x63, .asciiCodeShift = 0x43}, // C
+	  {.makeCode = 0x23, .asciiCode = 0x64, .asciiCodeShift = 0x44}, // D
+	  {.makeCode = 0x24, .asciiCode = 0x65, .asciiCodeShift = 0x45}, //
+	  {.makeCode = 0x2B, .asciiCode = 0x66, .asciiCodeShift = 0x46},
+	  {.makeCode = 0x34, .asciiCode = 0x67, .asciiCodeShift = 0x47},
+	  {.makeCode = 0x33, .asciiCode = 0x68, .asciiCodeShift = 0x48},
+	  {.makeCode = 0x43, .asciiCode = 0x69, .asciiCodeShift = 0x49},
+	  {.makeCode = 0x3B, .asciiCode = 0x6A, .asciiCodeShift = 0x4A},
+	  {.makeCode = 0x42, .asciiCode = 0x6B, .asciiCodeShift = 0x4B},
+	  {.makeCode = 0x4B, .asciiCode = 0x6C, .asciiCodeShift = 0x4C},
+	  {.makeCode = 0x3A, .asciiCode = 0x6D, .asciiCodeShift = 0x4D},
+	  {.makeCode = 0x31, .asciiCode = 0x6E, .asciiCodeShift = 0x4E},
+	  {.makeCode = 0x44, .asciiCode = 0x6F, .asciiCodeShift = 0x4F},
+	  {.makeCode = 0x4D, .asciiCode = 0x70, .asciiCodeShift = 0x50},
+	  {.makeCode = 0x15, .asciiCode = 0x71, .asciiCodeShift = 0x51},
+	  {.makeCode = 0x2D, .asciiCode = 0x72, .asciiCodeShift = 0x52},
+	  {.makeCode = 0x1B, .asciiCode = 0x73, .asciiCodeShift = 0x53},
+	  {.makeCode = 0x2C, .asciiCode = 0x74, .asciiCodeShift = 0x54},
+	  {.makeCode = 0x3C, .asciiCode = 0x75, .asciiCodeShift = 0x55},
+	  {.makeCode = 0x2A, .asciiCode = 0x76, .asciiCodeShift = 0x56},
+	  {.makeCode = 0x1D, .asciiCode = 0x77, .asciiCodeShift = 0x57},
+	  {.makeCode = 0x22, .asciiCode = 0x78, .asciiCodeShift = 0x58},
+	  {.makeCode = 0x35, .asciiCode = 0x79, .asciiCodeShift = 0x59},
+	  {.makeCode = 0x1A, .asciiCode = 0x7A, .asciiCodeShift = 0x5A},
+	  {.makeCode = 0x16, .asciiCode = 0x31, .asciiCodeShift = 0x21},
+	  {.makeCode = 0x1E, .asciiCode = 0x32},
+	  {.makeCode = 0x26, .asciiCode = 0x33},
+	  {.makeCode = 0x25, .asciiCode = 0x34},
+	  {.makeCode = 0x2E, .asciiCode = 0x35},
+	  {.makeCode = 0x36, .asciiCode = 0x36, .asciiCodeShift = 0x3F},
+	  {.makeCode = 0x3D, .asciiCode = 0x37},
+	  {.makeCode = 0x3E, .asciiCode = 0x38},
+	  {.makeCode = 0x46, .asciiCode = 0x39},
+	  {.makeCode = 0x45, .asciiCode = 0x30}
+  };
+// ================================================================================================
+// ================================================================================================
+//            PRIVATE FUNCTION DECLARATION
+// ================================================================================================
+// ================================================================================================
+
+// ================================================================================================
+// ================================================================================================
+//            PUBLIC FUNCTION SECTION
+// ================================================================================================
+// ================================================================================================
+
+// ================================================================================================
+// ================================================================================================
+//            PRIVATE FUNCTION SECTION
+// ================================================================================================
+// ================================================================================================
+
+
+
+uint8_t decoderData(uint16_t scanCode)
+{
+
+	uint8_t code;
+	code = (scanCode & 0x1FE) >> 1; // 0000 0001 1111 1110
+	parityCode = (scanCode & 0x200) >> 9;
+	return code;
+}
+
+bool checkParity(uint8_t code)
+{
+	uint8_t mask = 0x01;
+	uint8_t i = 0;
+	uint8_t numberOfOne = 0;
+	uint8_t parityCalculate;
+	bool parityOk = false;
+
+	for(i = 0; i<8 ; i++)
+	{
+		if(((code & (mask << i)) >= 1))
+		{
+			numberOfOne++;
+		}
+	}
+
+	parityCalculate = (numberOfOne % 2);
+
+	if(parityCode != parityCalculate)
+	{
+		parityOk = true;
+	}
+
+	return parityOk;
+}
+
+bool isBreakCode(uint8_t scanCode)
+{
+	static bool isBreakCode = false;
+	static uint8_t i = 0;
+	//printf("\n\r scanCode: %x", scanCode);
+	if(scanCode == BREAK_CODE)
+	{
+
+		isBreakCode = true;
+		return isBreakCode;
+
+	}
+
+	if(isBreakCode)
+	{
+		i++;
+		if(i == 3)
+		{
+			isBreakCode = false;
+			i = 0;
+		}
+
+	}
+	return isBreakCode;
+}
+
+uint8_t chercheTouche(uint8_t makeCode)
+{
+	uint8_t i = 0;
+	uint8_t asciiCode = 0;
+
+	for(i = 0; i < 36 ; i++)
+	{
+		if(makeCode == toucheTab[i].makeCode)
+	    {
+			asciiCode = toucheTab[i].asciiCode;
+	    }
+	}
+	return asciiCode;
+}
+
+void toucheEffet(uint8_t asciiCode)
+{
+	if(asciiCode >= START_MAJ && asciiCode <= STOP_MAJ)
+	{
+		asciiCode -= 20;
+		afficheCara(asciiCode);
+		printf("%c", asciiCode);
+	}
+	else if(asciiCode >= START_MIN && asciiCode <= STOP_MIN)
+	{
+		afficheCara(asciiCode);
+		printf("%c", asciiCode);
+	}
+	else if(asciiCode >= START_NBR && asciiCode <= STOP_NBR)
+	{
+		afficheCara(asciiCode);
+		printf("%c", asciiCode);
+	}
+}
+
+
+
