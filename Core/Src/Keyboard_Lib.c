@@ -81,7 +81,13 @@
 	  {.makeCode = 0x3D, .asciiCode = 0x37},
 	  {.makeCode = 0x3E, .asciiCode = 0x38},
 	  {.makeCode = 0x46, .asciiCode = 0x39},
-	  {.makeCode = 0x45, .asciiCode = 0x30}
+	  {.makeCode = 0x45, .asciiCode = 0x30},
+      {.makeCode = 0x29, .asciiCode = 0x20}, // SPACE
+  	  {.makeCode = 0x66, .asciiCode = 0x08}, // BackSpace
+	  {.makeCode = 0x5A, .asciiCode = 0x0D}, // Enter
+  	  {.makeCode = 0x12, .asciiCode = 0x0F}, // Left_Shift
+  	  {.makeCode = 0x59, .asciiCode = 0x0F}, // Right_Shift
+	  {.makeCode = 0x58, .asciiCode = 0xFE}  // CapsLock
   };
 // ================================================================================================
 // ================================================================================================
@@ -101,7 +107,8 @@
 // ================================================================================================
 // ================================================================================================
 
-
+extern bool shiftEnable;
+extern bool capsLockEnable;
 
 uint8_t decoderData(uint16_t scanCode)
 {
@@ -169,7 +176,7 @@ uint8_t chercheTouche(uint8_t makeCode)
 	uint8_t i = 0;
 	uint8_t asciiCode = 0;
 
-	for(i = 0; i < 36 ; i++)
+	for(i = 0; i < 42 ; i++)
 	{
 		if(makeCode == toucheTab[i].makeCode)
 	    {
@@ -181,21 +188,60 @@ uint8_t chercheTouche(uint8_t makeCode)
 
 void toucheEffet(uint8_t asciiCode)
 {
+	static uint8_t enterCounter = 0;
+	static uint8_t caraCounter[32];
+
 	if(asciiCode >= START_MAJ && asciiCode <= STOP_MAJ)
 	{
 		asciiCode -= 20;
 		afficheCara(asciiCode);
 		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
 	}
 	else if(asciiCode >= START_MIN && asciiCode <= STOP_MIN)
 	{
 		afficheCara(asciiCode);
 		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
 	}
 	else if(asciiCode >= START_NBR && asciiCode <= STOP_NBR)
 	{
 		afficheCara(asciiCode);
 		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
+	}
+	else if (asciiCode == SPACE)
+	{
+		printf(" ");
+		caraCounter[enterCounter] ++;
+	}
+	else if (asciiCode == BACK_SPACE)
+	{
+		if (caraCounter[enterCounter] == 0 && enterCounter != 0)
+		{
+			printf("\033[A");
+			printf("\033 \x7F");
+			caraCounter[enterCounter] --;
+			enterCounter --;
+		}
+		printf("\033 \x7F");
+		caraCounter[enterCounter] --;
+		//printf("\n\r %d %d", caraCounter[enterCounter], enterCounter);
+	}
+	else if (asciiCode == ENTER)
+	{
+		printf("\r\n %d", caraCounter[enterCounter]);
+		printf("\r\n");
+		enterCounter ++;
+
+	}
+	else if (asciiCode == SHIFT)
+	{
+		shiftEnable = true;
+	}
+	else if (asciiCode == CAPS_LOCK)
+	{
+		capsLockEnable = !capsLockEnable;
 	}
 }
 

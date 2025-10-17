@@ -65,6 +65,8 @@ static void MX_I2C1_Init(void);
 /* USER CODE BEGIN 0 */
 volatile uint16_t makeCode;
 bool CodeReady = false;
+bool shiftEnable = false;
+bool capsLockEnable = false;
 /* USER CODE END 0 */
 
 /**
@@ -101,6 +103,7 @@ int main(void)
   vcp_init(&huart2);
   setvbuf(stdout, NULL, _IONBF, 0);
   vcp_clrScr();
+  vcp_setCursor();
   initHT16k(&hi2c1,0xE0,1000);
   clearMatrix();
   uint8_t scanCode;
@@ -126,6 +129,14 @@ int main(void)
 				  asciiCode = chercheTouche(scanCode);
 				  toucheEffet(asciiCode);
 			  }
+		  	  else
+		  	  {
+		  	  	if (scanCode == 0x12 || scanCode == 0x59)
+		  	  	{
+		  	  		shiftEnable = false;
+		  	  	}
+
+		  	  }
 		  }
 		  //printf("\n\r makecode: %x", MakeCode);
 		  CodeReady = false;
