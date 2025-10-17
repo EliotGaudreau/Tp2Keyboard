@@ -85,9 +85,9 @@
       {.makeCode = 0x29, .asciiCode = 0x20}, // SPACE
   	  {.makeCode = 0x66, .asciiCode = 0x08}, // BackSpace
 	  {.makeCode = 0x5A, .asciiCode = 0x0D}, // Enter
-  	  {.makeCode = 0x12, .asciiCode = 0x0F}, // Left_Shift
-  	  {.makeCode = 0x59, .asciiCode = 0x0F}, // Right_Shift
-	  {.makeCode = 0x58, .asciiCode = 0xFE}  // CapsLock
+  	  {.makeCode = 0x12, .asciiCode = 0x0F, .asciiCodeShift = 0x0F}, // Left_Shift
+  	  {.makeCode = 0x59, .asciiCode = 0x0F, .asciiCodeShift = 0x0F}, // Right_Shift
+	  {.makeCode = 0x58, .asciiCode = 0xFB, .asciiCodeShift = 0xFB}  // CapsLock
   };
 // ================================================================================================
 // ================================================================================================
@@ -180,25 +180,31 @@ uint8_t chercheTouche(uint8_t makeCode)
 	{
 		if(makeCode == toucheTab[i].makeCode)
 	    {
-			asciiCode = toucheTab[i].asciiCode;
+			if (shiftEnable || capsLockEnable)
+			{
+				asciiCode = toucheTab[i].asciiCodeShift;
+			}
+			else
+			{
+				asciiCode = toucheTab[i].asciiCode;
+			}
 	    }
 	}
 	return asciiCode;
 }
 
-void toucheEffet(uint8_t asciiCode)
+void toucheEffet(uint8_t asciiCode) // faire un switch case plus propre
 {
 	static uint8_t enterCounter = 0;
-	static uint8_t caraCounter[32];
+	static uint8_t caraCounter[32] = {0};
 
 	if(asciiCode >= START_MAJ && asciiCode <= STOP_MAJ)
 	{
-		asciiCode -= 20;
-		afficheCara(asciiCode);
+		afficheCara(asciiCode + 0x20);
 		printf("%c", asciiCode);
 		caraCounter[enterCounter] ++;
 	}
-	else if(asciiCode >= START_MIN && asciiCode <= STOP_MIN)
+	if(asciiCode >= START_MIN && asciiCode <= STOP_MIN)
 	{
 		afficheCara(asciiCode);
 		printf("%c", asciiCode);
@@ -210,6 +216,16 @@ void toucheEffet(uint8_t asciiCode)
 		printf("%c", asciiCode);
 		caraCounter[enterCounter] ++;
 	}
+	else if (asciiCode == POINT_EXCLAMATION)
+	{
+		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
+	}
+	else if (asciiCode == POINT_INTEROGATION)
+	{
+		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
+	}
 	else if (asciiCode == SPACE)
 	{
 		printf(" ");
@@ -217,31 +233,47 @@ void toucheEffet(uint8_t asciiCode)
 	}
 	else if (asciiCode == BACK_SPACE)
 	{
-		if (caraCounter[enterCounter] == 0 && enterCounter != 0)
+		printf("\033 \x7F");
+		if (caraCounter[enterCounter] > 0)
+		{
+			caraCounter[enterCounter] --;
+		}
+
+		if (caraCounter[enterCounter] == 0 && enterCounter > 0)
 		{
 			printf("\033[A");
-			printf("\033 \x7F");
-			caraCounter[enterCounter] --;
 			enterCounter --;
+			printf("\033[%dC",caraCounter[enterCounter]);
 		}
-		printf("\033 \x7F");
-		caraCounter[enterCounter] --;
-		//printf("\n\r %d %d", caraCounter[enterCounter], enterCounter);
 	}
 	else if (asciiCode == ENTER)
 	{
-		printf("\r\n %d", caraCounter[enterCounter]);
-		printf("\r\n");
+		printf("\n\r");
 		enterCounter ++;
 
 	}
 	else if (asciiCode == SHIFT)
 	{
-		shiftEnable = true;
+		if (capsLockEnable)
+		{
+			capsLockEnable = false;
+		}
+		else
+		{
+			shiftEnable = true;
+		}
+
 	}
 	else if (asciiCode == CAPS_LOCK)
 	{
-		capsLockEnable = !capsLockEnable;
+		if (capsLockEnable)
+		{
+			capsLockEnable = false;
+		}
+		else
+		{
+			capsLockEnable = true;
+		}
 	}
 }
 

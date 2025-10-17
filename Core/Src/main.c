@@ -133,7 +133,14 @@ int main(void)
 		  	  {
 		  	  	if (scanCode == 0x12 || scanCode == 0x59)
 		  	  	{
-		  	  		shiftEnable = false;
+		  	  		if (capsLockEnable)
+		  	  		{
+		  	  			capsLockEnable = true;
+		  	  		}
+		  	  		else
+		  	  		{
+		  	  			shiftEnable = false;
+		  	  		}
 		  	  	}
 
 		  	  }

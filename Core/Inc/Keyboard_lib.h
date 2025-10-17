@@ -38,7 +38,9 @@
 #define BACK_SPACE 0x08
 #define ENTER 0x0D
 #define SHIFT 0x0F
-#define CAPS_LOCK 0xFE
+#define CAPS_LOCK 0xFB
+#define POINT_EXCLAMATION 0x21
+#define POINT_INTEROGATION 0x3F
 //#define CAPS_LOCK
 // ================================================================================================
 // ================================================================================================
