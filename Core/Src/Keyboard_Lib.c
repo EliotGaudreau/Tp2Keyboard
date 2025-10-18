@@ -73,15 +73,15 @@
 	  {.makeCode = 0x35, .asciiCode = 0x79, .asciiCodeShift = 0x59},
 	  {.makeCode = 0x1A, .asciiCode = 0x7A, .asciiCodeShift = 0x5A},
 	  {.makeCode = 0x16, .asciiCode = 0x31, .asciiCodeShift = 0x21},
-	  {.makeCode = 0x1E, .asciiCode = 0x32},
-	  {.makeCode = 0x26, .asciiCode = 0x33},
-	  {.makeCode = 0x25, .asciiCode = 0x34},
-	  {.makeCode = 0x2E, .asciiCode = 0x35},
+	  {.makeCode = 0x1E, .asciiCode = 0x32, .asciiCodeShift = 0x22},
+	  {.makeCode = 0x26, .asciiCode = 0x33, .asciiCodeShift = 0x2F},
+	  {.makeCode = 0x25, .asciiCode = 0x34, .asciiCodeShift = 0x24},
+	  {.makeCode = 0x2E, .asciiCode = 0x35, .asciiCodeShift = 0x25},
 	  {.makeCode = 0x36, .asciiCode = 0x36, .asciiCodeShift = 0x3F},
-	  {.makeCode = 0x3D, .asciiCode = 0x37},
-	  {.makeCode = 0x3E, .asciiCode = 0x38},
-	  {.makeCode = 0x46, .asciiCode = 0x39},
-	  {.makeCode = 0x45, .asciiCode = 0x30},
+	  {.makeCode = 0x3D, .asciiCode = 0x37, .asciiCodeShift = 0x26},
+	  {.makeCode = 0x3E, .asciiCode = 0x38, .asciiCodeShift = 0x2A},
+	  {.makeCode = 0x46, .asciiCode = 0x39, .asciiCodeShift = 0x28},
+	  {.makeCode = 0x45, .asciiCode = 0x30, .asciiCodeShift = 0x29},
       {.makeCode = 0x29, .asciiCode = 0x20}, // SPACE
   	  {.makeCode = 0x66, .asciiCode = 0x08}, // BackSpace
 	  {.makeCode = 0x5A, .asciiCode = 0x0D}, // Enter
@@ -110,6 +110,13 @@
 extern bool shiftEnable;
 extern bool capsLockEnable;
 
+/*
+ * @brief this function is use to divide the scan code.
+ *
+ * @param scanCode is the scanCode transmit by the keyboard.
+ *
+ * @return return the code of the key press
+ */
 uint8_t decoderData(uint16_t scanCode)
 {
 
@@ -119,6 +126,13 @@ uint8_t decoderData(uint16_t scanCode)
 	return code;
 }
 
+/*
+ * @brief this function is use to check the parity.
+ *
+ * @param code is the code of the key press.
+ *
+ * @return true if the parity is ok, false otherwise
+ */
 bool checkParity(uint8_t code)
 {
 	uint8_t mask = 0x01;
@@ -145,6 +159,13 @@ bool checkParity(uint8_t code)
 	return parityOk;
 }
 
+/*
+ * @brief this function check if the code is a breakCode.
+ *
+ * @param scanCode is the code of the key pressed.
+ *
+ * @return true if it's a breakCode or the code after, false otherwise
+ */
 bool isBreakCode(uint8_t scanCode)
 {
 	static bool isBreakCode = false;
@@ -171,6 +192,13 @@ bool isBreakCode(uint8_t scanCode)
 	return isBreakCode;
 }
 
+/*
+ * @brief this function search the asciiCode of the key.
+ *
+ * @param makeCode is the makeCode of the key pressed.
+ *
+ * @return the asciiCode of the key.
+ */
 uint8_t chercheTouche(uint8_t makeCode)
 {
 	uint8_t i = 0;
@@ -193,7 +221,7 @@ uint8_t chercheTouche(uint8_t makeCode)
 	return asciiCode;
 }
 
-void toucheEffet(uint8_t asciiCode) // faire un switch case plus propre
+/*void toucheEffet(uint8_t asciiCode) // faire un switch case plus propre
 {
 	static uint8_t enterCounter = 0;
 	static uint8_t caraCounter[32] = {0};
@@ -213,11 +241,6 @@ void toucheEffet(uint8_t asciiCode) // faire un switch case plus propre
 	else if(asciiCode >= START_NBR && asciiCode <= STOP_NBR)
 	{
 		afficheCara(asciiCode);
-		printf("%c", asciiCode);
-		caraCounter[enterCounter] ++;
-	}
-	else if (asciiCode == POINT_EXCLAMATION)
-	{
 		printf("%c", asciiCode);
 		caraCounter[enterCounter] ++;
 	}
@@ -254,14 +277,7 @@ void toucheEffet(uint8_t asciiCode) // faire un switch case plus propre
 	}
 	else if (asciiCode == SHIFT)
 	{
-		if (capsLockEnable)
-		{
-			capsLockEnable = false;
-		}
-		else
-		{
-			shiftEnable = true;
-		}
+		shiftEnable = true;
 
 	}
 	else if (asciiCode == CAPS_LOCK)
@@ -275,7 +291,97 @@ void toucheEffet(uint8_t asciiCode) // faire un switch case plus propre
 			capsLockEnable = true;
 		}
 	}
-}
+	else if (asciiCode >= SPECIAL_CARA_START && asciiCode <= SPECIAL_CARA_STOP)
+	{
+		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
+	}
+}*/
 
+/*
+ * @brief this function execute the action of the key.
+ *
+ * @param asciiCode is the ascii code of the key pressed.
+ *
+ * @return NONE
+ */
+void toucheEffet(uint8_t asciiCode)
+{
+	static uint8_t enterCounter = 0;
+	static uint8_t caraCounter[32] = {0};
+
+	if(asciiCode >= START_MAJ && asciiCode <= STOP_MAJ)
+	{
+		afficheCara(asciiCode + 0x20);
+		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
+	}
+	if(asciiCode >= START_MIN && asciiCode <= STOP_MIN)
+	{
+		afficheCara(asciiCode);
+		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
+	}
+	else if(asciiCode >= START_NBR && asciiCode <= STOP_NBR)
+	{
+		afficheCara(asciiCode);
+		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
+	}
+	else if (asciiCode >= SPECIAL_CARA_START && asciiCode <= SPECIAL_CARA_STOP)
+	{
+		printf("%c", asciiCode);
+		caraCounter[enterCounter] ++;
+	}
+
+	switch(asciiCode)
+	{
+		case POINT_INTEROGATION:
+			printf("%c", asciiCode);
+			caraCounter[enterCounter] ++;
+			break;
+
+		case SPACE:
+			printf(" ");
+			caraCounter[enterCounter] ++;
+			break;
+
+		case BACK_SPACE:
+			printf("\033 \x7F");
+			if (caraCounter[enterCounter] > 0)
+			{
+				caraCounter[enterCounter] --;
+			}
+
+			if (caraCounter[enterCounter] == 0 && enterCounter > 0)
+			{
+				printf("\033[A");
+				enterCounter --;
+				printf("\033[%dC",caraCounter[enterCounter]);
+			}
+			break;
+
+		case ENTER:
+			printf("\033[A");
+			enterCounter ++;
+			break;
+
+		case SHIFT:
+			shiftEnable = true;
+			break;
+
+		case CAPS_LOCK:
+			if (capsLockEnable)
+			{
+				capsLockEnable = false;
+			}
+			else
+			{
+				capsLockEnable = true;
+			}
+			break;
+	}
+
+}
 
 

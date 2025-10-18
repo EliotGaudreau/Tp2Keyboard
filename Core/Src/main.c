@@ -100,12 +100,18 @@ int main(void)
   MX_USART2_UART_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
+
   vcp_init(&huart2);
+
   setvbuf(stdout, NULL, _IONBF, 0);
+
   vcp_clrScr();
   vcp_setCursor();
+
   initHT16k(&hi2c1,0xE0,1000);
+
   clearMatrix();
+
   uint8_t scanCode;
   uint8_t asciiCode;
   /* USER CODE END 2 */
@@ -117,10 +123,8 @@ int main(void)
 	  if(CodeReady)
 	  {
 		  uint16_t fullMakeCode = readBuf();
-		  //printf("%x", makeCode);
 		  scanCode = decoderData(fullMakeCode);
 		  makeCode = 0;
-		  //printf("\n\r makecode: %x", scanCode);
 		  if(checkParity(scanCode))
 		  {
 
@@ -133,19 +137,11 @@ int main(void)
 		  	  {
 		  	  	if (scanCode == 0x12 || scanCode == 0x59)
 		  	  	{
-		  	  		if (capsLockEnable)
-		  	  		{
-		  	  			capsLockEnable = true;
-		  	  		}
-		  	  		else
-		  	  		{
-		  	  			shiftEnable = false;
-		  	  		}
+		  	  		shiftEnable = false;
 		  	  	}
 
 		  	  }
 		  }
-		  //printf("\n\r makecode: %x", MakeCode);
 		  CodeReady = false;
 	  }
 
