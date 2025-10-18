@@ -39,7 +39,8 @@
 #define ENTER 0x0D
 #define SHIFT 0x0F
 #define CAPS_LOCK 0xFB
-#define POINT_EXCLAMATION 0x21
+#define SPECIAL_CARA_START 0x21
+#define SPECIAL_CARA_STOP 0x2f
 #define POINT_INTEROGATION 0x3F
 //#define CAPS_LOCK
 // ================================================================================================
