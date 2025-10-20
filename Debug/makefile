@@ -1,6 +1,6 @@
 ################################################################################
 # Automatically-generated file. Do not edit!
-# Toolchain: GNU Tools for STM32 (11.3.rel1)
+# Toolchain: GNU Tools for STM32 (10.3-2021.10)
 ################################################################################
 
 -include ../makefile.init
@@ -60,8 +60,8 @@ all: main-build
 main-build: STM32_L476RG_Keyboard.elf secondary-outputs
 
 # Tool invocations
-STM32_L476RG_Keyboard.elf STM32_L476RG_Keyboard.map: $(OBJS) $(USER_OBJS) M:\A2025\Peripherique\STM32\STM32_L476RG_Keyboard\STM32L476RGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "STM32_L476RG_Keyboard.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"M:\A2025\Peripherique\STM32\STM32_L476RG_Keyboard\STM32L476RGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32_L476RG_Keyboard.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+STM32_L476RG_Keyboard.elf STM32_L476RG_Keyboard.map: $(OBJS) $(USER_OBJS) C:\BackupElectro\Ecole\A2025\peripherique\Peripherique\STM32\STM32_L476RG_Keyboard\STM32L476RGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "STM32_L476RG_Keyboard.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\BackupElectro\Ecole\A2025\peripherique\Peripherique\STM32\STM32_L476RG_Keyboard\STM32L476RGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32_L476RG_Keyboard.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

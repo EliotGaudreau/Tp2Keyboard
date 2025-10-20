@@ -17,7 +17,6 @@
 
 #include "Keyboard_lib.h"
 #include "display.h"
-
 // ================================================================================================
 // ================================================================================================
 //            PRIVATE DEFINE DECLARATION
@@ -109,7 +108,9 @@
 
 extern bool shiftEnable;
 extern bool capsLockEnable;
-
+bool numLockEnable = false;
+bool scrollLockEnable = false ;
+extern bool isRead;
 /*
  * @brief this function is use to divide the scan code.
  *
@@ -383,5 +384,3 @@ void toucheEffet(uint8_t asciiCode)
 	}
 
 }
-
-

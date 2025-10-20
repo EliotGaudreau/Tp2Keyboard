@@ -67,6 +67,7 @@ volatile uint16_t makeCode;
 bool CodeReady = false;
 bool shiftEnable = false;
 bool capsLockEnable = false;
+bool isRead = true;
 /* USER CODE END 0 */
 
 /**
